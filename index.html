@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1c6b">
+  <meta name="description" content="ORBITA: un idle de naves espaciales lleno de color donde cada renacimiento multiplica tu imperio.">
+  <title>ORBITA · Imperio Estelar</title>
+  <link rel="icon" href="assets/orbita-logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="views.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.8c.5 4.9 2.9 7.3 7.7 7.7-4.8.5-7.2 2.9-7.7 7.8-.5-4.9-2.9-7.3-7.7-7.8 4.8-.4 7.2-2.8 7.7-7.7Z" fill="currentColor"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="#b56f00" stroke-width="1.1" opacity=".5"/><path d="M12 6.8v10.4M14.7 8.9c-.6-.5-1.5-.8-2.6-.8-1.5 0-2.6.7-2.6 1.8 0 2.5 5.2 1.2 5.2 3.7 0 1.1-1.1 1.8-2.6 1.8-1.1 0-2.1-.3-2.8-.9" fill="none" stroke="#8c5200" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.9 3 6.3 6.8 1-5 4.9 1.2 6.9-6-3.3-6 3.3L7.2 14l-5-4.9 6.8-1 3-6.2Z" fill="currentColor"/><path d="M12 5.3 13.7 9l4 .6-2.9 2.8.7 4L12 14.5l-3.5 1.9.7-4L6.3 9.6l4-.6L12 5.3Z" fill="#fff7cf" opacity=".42"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 2.7h10l4.2 5.5L12 21.8 2.8 8.2 7 2.7Z" fill="currentColor"/><path d="M2.8 8.2h18.4M7 2.7l2.2 5.5L12 21.8l2.8-13.6 2.2-5.5" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/><path d="m7 2.7 2.2 5.5H4.5L7 2.7Zm10 0-2.2 5.5h4.7L17 2.7Z" fill="#fff" opacity=".25"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="m8.7 10.7 6.7-4.1M8.7 13.3l6.7 4.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 8.5v7h4.2L13 20V4L7.7 8.5H3.5Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.7 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 8.5v7h4.2L13 20V4L7.7 8.5H3.5Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="m12 2.6 2.2 1.8 2.8-.4 1 2.7 2.4 1.5-.7 2.8.7 2.8-2.4 1.5-1 2.7-2.8-.4L12 21.4l-2.2-1.8-2.8.4-1-2.7-2.4-1.5.7-2.8-.7-2.8 2.4-1.5 1-2.7 2.8.4L12 2.6Z" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="#fff6df"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2.6 7 5 3.4L12 3.8l4.4 6.6 5-3.4-1.9 11H4.5L2.6 7Z" fill="currentColor"/><circle cx="12" cy="14" r="1.5" fill="#fff6c5"/><path d="M4.4 21h15.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 4.6 12 7.4-12 7.4V4.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-rebirth" viewBox="0 0 24 24"><path d="M20.6 12a8.6 8.6 0 1 1-2.6-6.2M20.6 3.6v5.5h-5.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l1.2 13H2.8L4 8Z" fill="currentColor"/><path d="M8.5 9V6.8a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.2 14h7.6" stroke="#fff6df" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="2.8" y="2.8" width="8" height="8" rx="2.3" fill="currentColor"/><rect x="13.2" y="2.8" width="8" height="8" rx="2.3" fill="currentColor"/><rect x="2.8" y="13.2" width="8" height="8" rx="2.3" fill="currentColor"/><rect x="13.2" y="13.2" width="8" height="8" rx="2.3" fill="currentColor"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="2.4" y="8.4" width="19.2" height="12.8" rx="2" fill="currentColor"/><path d="M12 8.4v12.8M2.4 13h19.2" stroke="#fff6df" stroke-width="1.7" opacity=".55"/><path d="M12 8.4C7 8.4 4 6.6 4.8 4.1 5.8 1 10 4.2 12 8.4Zm0 0c5 0 8-1.8 7.2-4.3C18.2 1 14 4.2 12 8.4Z" fill="currentColor" stroke="#fff6df" stroke-width="1" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.7 1.6 4.4 13.6h6.4L9.3 22.4l9.9-13h-6.4l.9-7.8Z" fill="currentColor"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="currentColor"/><path d="M12 6.4v6l4 2.3" fill="none" stroke="#fff6df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3.8" y="9.4" width="16.4" height="12" rx="3" fill="currentColor"/><path d="M7.6 9.4V7a4.4 4.4 0 0 1 8.8 0v2.4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.8" fill="#fff6df"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m3.5 12.5 5.5 5.5L21 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 4.5 7.5 7.5L8 19.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.2" y="5.2" width="19.6" height="13.6" rx="3" fill="currentColor"/><path d="m10 9 5.3 3-5.3 3V9Z" fill="#fff6df"/><path d="M7 5.2 5.2 2.8M17 5.2l1.8-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.1 20.5 5.7v6.5c0 5.4-3.6 8.8-8.5 10.2-4.9-1.4-8.5-4.8-8.5-10.2V5.7L12 2.1Z" fill="currentColor"/><path d="m8.2 12 2.6 2.6 5-5" fill="none" stroke="#fff6df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.5A8.9 8.9 0 0 1 9.5 3.3 9 9 0 1 0 20.7 14.5Z" fill="currentColor"/><circle cx="16.8" cy="7.2" r="1.1" fill="#fff6df" opacity=".85"/><circle cx="19.5" cy="11" r=".7" fill="#fff6df" opacity=".6"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.2 3h9.6v6a4.8 4.8 0 0 1-9.6 0V3Z" fill="currentColor"/><path d="M8 5.3H4.2v1.6A3.8 3.8 0 0 0 8 10.7M16 5.3h3.8v1.6a3.8 3.8 0 0 1-3.8 3.8M12 13.5v3.8M8.5 21h7M9.5 17.3h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8.2 10.8V5.3a1.6 1.6 0 0 1 3.2 0v5.2m0-4.2a1.6 1.6 0 0 1 3.2 0V11m0-3.2a1.6 1.6 0 0 1 3.2 0v4.6m0-3a1.6 1.6 0 0 1 3.2 0V15c0 4.1-2.9 6.8-6.8 6.8h-1c-2.1 0-3.5-.9-4.8-2.4L3.1 15a1.7 1.7 0 0 1 2.5-2.3l2.6 2.3V9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14.6 3.7C17.2 1.1 20 .9 21.6 1c.1 1.6-.1 4.4-2.7 7l-6.2 6.2-4-4 5.9-6.5Z" fill="currentColor"/><path d="m10.3 12.4-4.2 1 1-4.2m5.2 5.2 1 4.2-4.2 1M6.2 17.8c-1.1 1-1.7 2.8-1.7 4 1.2 0 3-.6 4-1.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="7.3" r="1.5" fill="#fff6df"/></symbol>
+      <symbol id="i-wisp" viewBox="0 0 24 24"><path d="M12 3c.4 4 2.4 6 6.4 6.4-4 .4-6 2.4-6.4 6.4-.4-4-2.4-6-6.4-6.4C9.6 9 11.6 7 12 3Z" fill="currentColor"/><circle cx="19" cy="17.5" r="1.6" fill="currentColor" opacity=".7"/><circle cx="5" cy="18" r="1" fill="currentColor" opacity=".5"/></symbol>
+      <symbol id="i-beacon" viewBox="0 0 24 24"><path d="m8.6 21 1.1-12h4.6l1.1 12H8.6ZM8 9h8l2-5H6l2 5Z" fill="currentColor"/><path d="M12 4V1M4.5 8 2 6.5M19.5 8 22 6.5M7 14H2.5M17 14h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4.5 8 4 16c0 2 1 4 1 4s8.5.5 12-5c2-3 3-7 3-11Z" fill="currentColor"/><path d="M4 21c1.5-6 5-9.5 10-12" fill="none" stroke="#fff6df" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.5 2c.5 4-2.7 5.2-2.2 8.2.3 1.7 2 2.1 2.8.5 1.2-2.4.1-4.3.1-4.3 4 2.5 6.3 6 5.2 10.2C17.5 20.2 14.9 22 12 22c-4 0-7-2.5-7-6.3 0-4.8 4-6.7 7.5-13.7Z" fill="currentColor"/><path d="M12 13c.3 2-1.2 2.4-1.2 4.2 0 1.3 1 2.2 2.2 2.2 1.6 0 2.5-1.2 2.5-2.5 0-2.4-2-3.1-3.5-3.9Z" fill="#fff0a8"/></symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="7.5" r="1.6" fill="currentColor"/></symbol>
+      <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.1" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-galaxy" viewBox="0 0 24 24"><path d="M20 9c-1-4-6-5-9-3s-3 5-1 7 6 1 7-2-1-5-4-4-3 4-1 6 5 2 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="5" cy="17" r="1" fill="currentColor" opacity=".6"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-ship-art" viewBox="0 0 320 270">
+        <g class="ship-art-g">
+          <path d="M132 201 138 260l22-34 22 34 6-59Z" fill="var(--s4)" opacity=".95"/>
+          <path d="M138 201 145 240l15-17 15 17 7-39Z" fill="var(--glow)" opacity=".8"/>
+          <path d="M160 5 195 94l105 88-64 18-76-27-76 27-64-18 105-88L160 5Z" fill="var(--s2)"/>
+          <path d="M160 4 209 119l-23 78-26 20-26-20-23-78L160 4Z" fill="var(--s1)"/>
+          <path d="M160 24 184 113l-11 70-13 22-13-22-11-70 24-89Z" fill="var(--s3)"/>
+          <path d="m122 139 38-21 38 21-10 14-28-10-28 10-10-14Z" fill="var(--s4)" opacity=".8"/>
+          <path d="M160 47c8 0 14 9 14 22s-6 25-14 25-14-12-14-25 6-22 14-22Z" fill="#dffcff" opacity=".9"/>
+          <path d="M49 169 15 181l67 17 34-12-67-17ZM271 169l34 12-67 17-34-12 67-17Z" fill="var(--s4)"/>
+          <path d="m89 202-16 8 38 10 14-8-36-10ZM231 202l16 8-38 10-14-8 36-10Z" fill="var(--glow)"/>
+          <circle cx="160" cy="218" r="8" fill="var(--glow)"/>
+          <circle cx="160" cy="218" r="4" fill="#fff"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="boot" class="boot-screen">
+    <div class="boot-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="boot-mark"><svg viewBox="0 0 320 270" class="boot-ship"><use href="#i-ship-art"/></svg></div>
+    <p class="boot-kicker">PREPARANDO EL DESPEGUE</p>
+    <h1>ORBITA</h1>
+    <div class="boot-line"><i></i></div>
+    <p class="boot-status" id="boot-status">Encendiendo los motores…</p>
+  </div>
+
+  <div id="app" class="app is-hidden">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ORBITA, ir al juego" data-view-link="play">
+        <span class="brand-mark"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#i-ship-art"/></svg></span>
+        <span class="brand-copy"><strong>ORBITA</strong><small>IMPERIO ESTELAR</small></span>
+      </a>
+
+      <div class="wallet" aria-label="Tus recursos">
+        <div class="currency currency-credits" title="Créditos">
+          <span class="currency-icon credits"><svg><use href="#i-coin"/></svg></span>
+          <span class="currency-copy"><small>CRÉDITOS</small><strong id="credits-value">0</strong></span>
+        </div>
+        <div class="currency currency-stars" title="Estrellas de renacimiento">
+          <span class="currency-icon stars"><svg><use href="#i-star"/></svg></span>
+          <span class="currency-copy"><small>ESTRELLAS</small><strong id="stars-value">0</strong></span>
+        </div>
+        <button class="currency currency-gems currency-btn" id="gems-chip" type="button" title="Gemas">
+          <span class="currency-icon gems"><svg><use href="#i-gem"/></svg></span>
+          <span class="currency-copy"><small>GEMAS</small><strong id="gems-value">0</strong></span>
+          <span class="plus-badge web-only" aria-hidden="true">+</span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button class="premium-chip web-only" id="btn-premium-header" type="button" aria-label="Abrir pase Premium">
+          <svg><use href="#i-crown"/></svg><span>PREMIUM</span>
+        </button>
+        <button class="icon-btn" id="btn-share" type="button" aria-label="Compartir el juego"><svg><use href="#i-share"/></svg></button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="Silenciar sonido"><svg><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="Ajustes"><svg><use href="#i-settings"/></svg></button>
+      </div>
+    </header>
+
+    <main class="main" id="contenido">
+      <section class="view is-active view-play" id="view-play" aria-label="Juego">
+        <div class="play-shell">
+          <section class="stage-card">
+            <div class="fleet-stage" id="fleet-stage">
+              <div class="scene-sky" aria-hidden="true"></div>
+              <div class="scene-3d" id="scene-3d-wrap">
+                <canvas id="scene-3d" aria-label="Mundo espacial 3D con tu nave insignia"></canvas>
+                <div class="webgl-fallback" aria-hidden="true">
+                  <span class="fallback-planet"></span>
+                  <span class="fallback-ship">🚀</span>
+                  <span class="fallback-stars"></span>
+                </div>
+              </div>
+
+              <div class="stage-top">
+                <div class="mini-stat">
+                  <span class="mini-icon cyan"><svg><use href="#i-bolt"/></svg></span>
+                  <span><small>POR SEGUNDO</small><strong id="stat-rate">0</strong></span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-icon yellow"><svg><use href="#i-hand"/></svg></span>
+                  <span><small>POR TOQUE</small><strong id="stat-click">1</strong></span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-icon pink"><svg><use href="#i-spark"/></svg></span>
+                  <span><small>MULTIPLICADOR</small><strong id="stat-mult">×1,00</strong></span>
+                </div>
+                <div class="boost-strip" id="boost-strip"></div>
+              </div>
+
+              <div class="fleet-topline">
+                <div class="sector-label"><span class="live-dot"></span> SECTOR AURORA <span class="sector-slash">·</span> <b id="fleet-count">0 naves</b></div>
+                <div class="fleet-legend" id="fleet-legend"></div>
+              </div>
+
+              <div class="objective-bubble" id="objective-line">
+                <span class="objective-star"><svg><use href="#i-target"/></svg></span>
+                <span>Compra tu primera nave en la tienda →</span>
+              </div>
+
+              <div class="click-layer" id="click-layer" aria-hidden="true"></div>
+
+              <button class="hero-ship" id="hero-ship" data-skin="nova" type="button" aria-label="Comandar nave insignia para ganar créditos">
+                <span class="hero-ring" aria-hidden="true"></span>
+                <span class="tap-hint"><svg><use href="#i-hand"/></svg> ¡TÓCAME!</span>
+              </button>
+
+              <div class="ship-nameplate">
+                <span class="nameplate-kicker">TU NAVE INSIGNIA</span>
+                <strong id="ship-name">NOVA CERO</strong>
+              </div>
+
+              <div class="stage-bottom">
+                <div class="progress-copy">
+                  <div><span class="eyebrow">PRÓXIMO RENACIMIENTO</span><strong id="rebirth-progress-text">0 / 12,5K</strong></div>
+                  <span class="reward-peek"><svg><use href="#i-star"/></svg> <b id="rebirth-peek">+7 estrellas al renacer</b></span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="rebirth-progress"><i id="rebirth-fill"></i><span class="progress-glint"></span></div>
+                <div class="stage-actions">
+                  <button class="hud-btn improve-btn" id="btn-improve" type="button">
+                    <span class="hud-btn-icon"><svg><use href="#i-rocket"/></svg></span>
+                    <span class="hud-btn-copy"><strong>MEJORAR</strong><small>Astillero</small></span>
+                  </button>
+                  <button class="hud-btn rebirth-btn" id="btn-rebirth-cta" type="button">
+                    <span class="hud-btn-icon"><svg><use href="#i-rebirth"/></svg></span>
+                    <span class="hud-btn-copy"><strong>RENACER</strong><small id="rebirth-cta-reward">+7 ★</small></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="shop-scrim" id="shop-scrim" aria-hidden="true"></div>
+          <aside class="shop-card" id="shop-panel" aria-label="Tienda de mejoras">
+            <div class="shop-grab" aria-hidden="true"></div>
+            <div class="shop-head">
+              <div class="shop-title">
+                <span class="eyebrow">TIENDA DEL IMPERIO</span>
+                <h2>Haz tu flota gigante</h2>
+              </div>
+              <button class="round-x" id="shop-close" type="button" aria-label="Cerrar tienda"><svg><use href="#i-close"/></svg></button>
+            </div>
+            <div class="shop-toolbar">
+              <div class="shop-tabs" role="tablist" aria-label="Tipo de mejora">
+                <button class="is-active" data-shop-tab="fleet" role="tab" aria-selected="true" type="button"><svg><use href="#i-rocket"/></svg>Naves</button>
+                <button data-shop-tab="systems" role="tab" aria-selected="false" type="button"><svg><use href="#i-atom"/></svg>Poderes</button>
+              </div>
+              <div class="buy-switcher" role="group" aria-label="Cantidad a comprar">
+                <button class="is-active" data-buy="1" type="button">×1</button>
+                <button data-buy="10" type="button">×10</button>
+                <button data-buy="max" type="button">MÁX</button>
+              </div>
+            </div>
+            <div class="shop-list" id="fleet-list" role="tabpanel"></div>
+            <div class="shop-list is-hidden" id="systems-list" role="tabpanel"></div>
+            <div class="shop-foot"><svg><use href="#i-spark"/></svg><span>Las naves producen créditos solas. ¡Cada 25 naves duplican su producción!</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view view-rebirth" id="view-rebirth" aria-label="Renacimiento">
+        <div class="page-head">
+          <div class="page-title-group">
+            <span class="eyebrow">PROTOCOLO ETERNO</span>
+            <h1>Renacer</h1>
+            <p>Tu flota vuelve a empezar, pero tu legado crece. Cada salto te da una recompensa nueva.</p>
+          </div>
+          <div class="page-wallet stars-wallet"><svg><use href="#i-star"/></svg><strong id="rebirth-stars-wallet">0</strong><span>estrellas</span></div>
+        </div>
+
+        <div class="rebirth-layout">
+          <section class="panel warp-panel">
+            <div class="warp-visual" id="warp-visual">
+              <span class="warp-planet"></span>
+              <span class="warp-ring r1"></span><span class="warp-ring r2"></span><span class="warp-ring r3"></span>
+              <div class="warp-core"><svg><use href="#i-star"/></svg></div>
+              <span class="warp-label">CICLO <b id="cycle-number">00</b></span>
+            </div>
+            <div class="warp-copy">
+              <span class="eyebrow">SALTO DISPONIBLE</span>
+              <h2 id="warp-title">Reúne 12,5K créditos</h2>
+              <div class="warp-stats">
+                <div><small>ESTRELLAS</small><strong id="warp-stars">+7</strong></div>
+                <div><small>GEMAS</small><strong id="warp-gems">+28</strong></div>
+                <div><small>PODER</small><strong id="warp-power">+30%</strong></div>
+              </div>
+              <div class="progress-copy compact"><div><span>Energía del ciclo</span><strong id="warp-progress-text">0 / 12,5K</strong></div></div>
+              <div class="progress-track"><i id="warp-fill"></i></div>
+              <button class="primary-btn wide" id="btn-rebirth" type="button" disabled><svg><use href="#i-rebirth"/></svg><span id="btn-rebirth-label">Faltan 12,5K créditos</span></button>
+              <p class="fine-print"><svg><use href="#i-shield"/></svg>Se reinician créditos, naves y poderes. Conservas estrellas, gemas, skins, ventajas y Premium.</p>
+            </div>
+          </section>
+
+          <section class="panel constellation-panel">
+            <div class="panel-head">
+              <div><span class="eyebrow">LEGADO PERMANENTE</span><h2>Constelaciones</h2></div>
+              <div class="small-wallet"><svg><use href="#i-star"/></svg><span id="constellation-stars">0</span></div>
+            </div>
+            <p class="panel-intro">Gasta estrellas en poderes que nunca se reinician.</p>
+            <div class="constellation-list" id="constellation-list"></div>
+          </section>
+        </div>
+
+        <section class="panel track-panel">
+          <div class="panel-head">
+            <div><span class="eyebrow">RUTA DE RECOMPENSAS</span><h2>Un regalo por cada renacimiento</h2></div>
+            <span class="track-count"><b id="track-progress">0/10</b> hitos</span>
+          </div>
+          <p class="panel-intro">Cada renacimiento desbloquea automáticamente el regalo de su hito. La ruta continúa más allá del nivel 10 con botines estelares.</p>
+          <div class="reward-track" id="reward-track"></div>
+        </section>
+      </section>
+
+      <section class="view view-bazaar" id="view-bazaar" aria-label="Bazar">
+        <div class="page-head">
+          <div class="page-title-group">
+            <span class="eyebrow">MERCADO ORBITAL</span>
+            <h1>Bazar</h1>
+            <p>Skins, ventajas y regalos. Todo con estilo de juguete espacial.</p>
+          </div>
+          <div class="page-wallet gems-wallet"><svg><use href="#i-gem"/></svg><strong id="bazaar-gems">0</strong><span>gemas</span><button id="btn-get-gems" class="mini-plus web-only" type="button" aria-label="Conseguir más gemas">+</button></div>
+        </div>
+
+        <div class="bazaar-tabs" role="tablist">
+          <button class="is-active" data-bazaar-tab="skins" role="tab" aria-selected="true" type="button"><svg><use href="#i-rocket"/></svg>Skins</button>
+          <button data-bazaar-tab="boosts" role="tab" aria-selected="false" type="button"><svg><use href="#i-bolt"/></svg>Ventajas</button>
+          <button data-bazaar-tab="freebies" role="tab" aria-selected="false" type="button"><svg><use href="#i-gift"/></svg>Gratis <span class="tab-dot" id="freebie-dot"></span></button>
+        </div>
+
+        <div class="bazaar-panel is-active" id="bazaar-skins">
+          <div class="bazaar-banner web-only" id="premium-banner">
+            <span class="banner-crown"><svg><use href="#i-crown"/></svg></span>
+            <div><strong>El Pase Premium incluye todas las ventajas</strong><p>Producción ×2, más velocidad, skins exclusivas y regalos.</p></div>
+            <button class="secondary-btn" type="button" data-go="premium">Ver pase <svg><use href="#i-chevron"/></svg></button>
+          </div>
+          <div class="skin-grid" id="skin-grid"></div>
+        </div>
+
+        <div class="bazaar-panel" id="bazaar-boosts">
+          <div class="benefit-grid" id="boost-grid"></div>
+          <div class="panel perks-panel">
+            <div class="panel-head"><div><span class="eyebrow">MEJORAS FIJAS</span><h2>Ventajas permanentes</h2></div></div>
+            <div class="perk-list" id="perk-list"></div>
+          </div>
+        </div>
+
+        <div class="bazaar-panel" id="bazaar-freebies">
+          <div class="freebie-grid" id="freebie-grid"></div>
+          <div class="panel missions-panel">
+            <div class="panel-head"><div><span class="eyebrow">MISIONES</span><h2>Reclama tus gemas</h2></div><span class="track-count"><b id="mission-progress">0/0</b> completadas</span></div>
+            <div class="mission-list" id="mission-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view view-premium" id="view-premium" aria-label="Pase Premium">
+        <div class="premium-hero">
+          <div class="premium-burst" aria-hidden="true">
+            <span class="premium-planet"></span>
+            <span class="premium-crown-big"><svg><use href="#i-crown"/></svg></span>
+            <i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i>
+          </div>
+          <div class="premium-copy">
+            <span class="eyebrow gold">PASE PREMIUM</span>
+            <h1>Tu imperio,<br><em>sin límites.</em></h1>
+            <p>Todo el poder del bazar en un solo pase. Más créditos, más velocidad y una corona para tu nave.</p>
+            <div class="premium-perks">
+              <span><svg><use href="#i-check"/></svg> Producción ×2</span>
+              <span><svg><use href="#i-check"/></svg> Velocidad +50%</span>
+              <span><svg><use href="#i-check"/></svg> Auto-clic 3/s</span>
+              <span><svg><use href="#i-check"/></svg> Skins exclusivas</span>
+            </div>
+            <div class="plan-switch" role="group" aria-label="Plan Premium">
+              <button class="is-active" data-plan="monthly" type="button"><span>MENSUAL</span><b>$4,99</b></button>
+              <button data-plan="yearly" type="button"><span>ANUAL</span><b>$39,99</b><small>2 meses gratis</small></button>
+            </div>
+            <button class="gold-btn" id="btn-subscribe" type="button"><svg><use href="#i-crown"/></svg><span>Activar Premium</span></button>
+            <p class="fine-print center">Demo local: no se realizan cobros reales.</p>
+          </div>
+          <div class="premium-status-card panel" id="premium-status-card"></div>
+        </div>
+
+        <div class="premium-benefits">
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-bolt"/></svg></span><h3>Producción ×2</h3><p>Todo lo que generan tus naves, multiplicado por dos.</p></div>
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-rocket"/></svg></span><h3>Velocidad +50%</h3><p>La flota produce y vuela más rápido que nunca.</p></div>
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-hand"/></svg></span><h3>Toque +50%</h3><p>Cada comando manual vale más créditos.</p></div>
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-moon"/></svg></span><h3>Offline 8 h</h3><p>Vuelve a casa con hasta ocho horas de ganancias.</p></div>
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-gem"/></svg></span><h3>75 gemas semanales</h3><p>Un regalo de la corona cada siete días.</p></div>
+          <div class="panel premium-benefit"><span class="benefit-icon"><svg><use href="#i-crown"/></svg></span><h3>Skins soberanas</h3><p>Corona Solar y Holograma incluidas con tu pase.</p></div>
+        </div>
+        <div class="premium-compare panel" id="premium-compare"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn is-active" data-view="play" type="button"><span class="nav-icon"><svg><use href="#i-grid"/></svg><i class="nav-dot" id="dot-play"></i></span><span>Jugar</span></button>
+      <button class="nav-btn" data-view="rebirth" type="button"><span class="nav-icon"><svg><use href="#i-rebirth"/></svg><i class="nav-dot" id="dot-rebirth"></i></span><span>Renacer</span></button>
+      <button class="nav-btn" data-view="bazaar" type="button"><span class="nav-icon"><svg><use href="#i-bag"/></svg><i class="nav-dot" id="dot-bazaar"></i></span><span>Bazar</span></button>
+      <button class="nav-btn web-only" data-view="premium" type="button"><span class="nav-icon"><svg><use href="#i-crown"/></svg><i class="nav-dot" id="dot-premium"></i></span><span>Premium</span></button>
+    </nav>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <script>
+    window.LUMEN_POKI_BUILD =
+      new URLSearchParams(location.search).get('poki') === '1' ||
+      /(^|\.)poki\.(com|dev)$/i.test(location.hostname) ||
+      location.hostname === 'inspector.poki.dev';
+  </script>
+  <script src="vendor/three.min.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
